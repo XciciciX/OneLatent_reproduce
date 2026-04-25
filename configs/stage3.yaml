@@ -1,0 +1,33 @@
+# Stage 3: Focus Fine-tuning
+# The model refines answer generation using only the latent token.
+# MSE is removed; only NTP on answer tokens is used.
+# Input: [q, <|begin-latent|>, <|latent|>, <|end-latent|>, answer]
+# Loss:  NTP (answer only)
+
+stage: 3
+
+model: "checkpoints/stage2_epoch015"
+attn_implementation: "eager"
+
+# Data  (no target_dir needed – MSE is disabled in Stage 3)
+train_data: "data/gsm8k_aug/train.jsonl"
+val_data:   "data/gsm8k_aug/val.jsonl"
+
+# Training
+epochs:           15
+lr:               2.0e-5
+weight_decay:     0.01
+warmup_ratio:     0.05
+grad_clip:        1.0
+grad_accumulation: 1
+batch_size:       1
+max_length:       256
+
+# I/O
+output_dir:       "checkpoints"
+log_interval:     50
+eval_interval:    1
+save_interval:    1
+num_workers:      4
+use_tensorboard:  true
+run_name:         "stage3_finetune"

@@ -1,0 +1,27 @@
+# Local smoke-test config — Stage 1
+# Model: gpt2 (117M, CPU-friendly)
+# Data:  tiny toy arithmetic dataset (200 samples)
+
+stage: 1
+model: "gpt2"
+attn_implementation: "eager"
+
+train_data: "data/toy/train.jsonl"
+val_data:   "data/toy/val.jsonl"
+
+epochs:           2
+lr:               2.0e-5
+weight_decay:     0.01
+warmup_ratio:     0.05
+grad_clip:        1.0
+grad_accumulation: 1
+batch_size:       4
+max_length:       128
+
+output_dir:       "checkpoints/test"
+log_interval:     10
+eval_interval:    1
+save_interval:    1
+num_workers:      0        # 0 = main process only (safe for small tests)
+use_tensorboard:  false
+run_name:         "test_stage1"

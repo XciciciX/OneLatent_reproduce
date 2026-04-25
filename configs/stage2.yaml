@@ -1,0 +1,41 @@
+# Stage 2: OneLatent Alignment
+# The model learns to encode reasoning into one latent token,
+# supervised by a pre-extracted visual hidden-state target v.
+# Input: [q, <|begin-latent|>, <|latent|>, <|end-latent|>, answer]
+# Loss:  NTP (answer only) + λ · MSE(h_begin_latent, v)
+
+stage: 2
+
+# Load the Stage 1 checkpoint as the starting model.
+model: "checkpoints/stage1_epoch015"
+attn_implementation: "eager"
+
+# Pre-extracted visual targets (.pt files, one per training sample).
+# Run `python -m data_prep.extract_targets` to produce these.
+target_dir: "data/gsm8k_aug/targets"
+
+# Data  (same JSONL; "stem" or "target_path" field needed for target lookup)
+train_data: "data/gsm8k_aug/train.jsonl"
+val_data:   "data/gsm8k_aug/val.jsonl"
+
+# Training
+epochs:           15
+lr:               2.0e-5
+weight_decay:     0.01
+warmup_ratio:     0.05
+grad_clip:        1.0
+grad_accumulation: 1
+batch_size:       1
+max_length:       256
+
+# MSE alignment weight (λ = 1 in the paper)
+lambda_mse:       1.0
+
+# I/O
+output_dir:       "checkpoints"
+log_interval:     50
+eval_interval:    1
+save_interval:    1
+num_workers:      4
+use_tensorboard:  true
+run_name:         "stage2_alignment"

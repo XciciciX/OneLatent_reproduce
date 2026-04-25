@@ -1,0 +1,35 @@
+# Stage 1: CoT Cold Start
+# The model learns to generate explicit chain-of-thought.
+# Input: [q, <|begin-latent|>, <|end-latent|>, CoT, answer]
+# Loss:  NTP on CoT + answer tokens.
+
+stage: 1
+
+# Base model – replace with your HuggingFace model id or local path.
+# The paper uses DeepSeek-OCR's LLM backbone.
+# Good open-source alternatives: Qwen/Qwen2-1.5B, meta-llama/Llama-3.2-1B
+model: "Qwen/Qwen2-1.5B"
+attn_implementation: "eager"   # set to "flash_attention_2" if installed
+
+# Data  (JSONL files with fields: id, question, cot, answer)
+train_data: "data/gsm8k_aug/train.jsonl"
+val_data:   "data/gsm8k_aug/val.jsonl"
+
+# Training
+epochs:           15
+lr:               2.0e-5
+weight_decay:     0.01
+warmup_ratio:     0.05
+grad_clip:        1.0
+grad_accumulation: 1
+batch_size:       1          # per GPU (paper uses 1)
+max_length:       512
+
+# I/O
+output_dir:       "checkpoints"
+log_interval:     50
+eval_interval:    1
+save_interval:    1
+num_workers:      4
+use_tensorboard:  true
+run_name:         "stage1_cot_coldstart"

@@ -1,0 +1,55 @@
+# ── Data ───────────────────────────────────────────────────
+data/
+!data/.gitkeep
+
+# ── Checkpoints & model weights ────────────────────────────
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# ── Results & logs ─────────────────────────────────────────
+results*.json
+logs/
+runs/                   # TensorBoard event files
+
+# ── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Testing & coverage ─────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── macOS ───────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+
+# ── IDEs ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Jupyter ─────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── HuggingFace cache ───────────────────────────────────────
+.cache/
+
+# ── Rendered images (regenerable) ──────────────────────────
+*.png

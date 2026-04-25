@@ -1,0 +1,29 @@
+# Local smoke-test config — Stage 2
+# Loads Stage 1 checkpoint; requires pre-extracted targets in data/toy/targets/
+
+stage: 2
+model: "checkpoints/test/stage1_epoch002"
+attn_implementation: "eager"
+
+target_dir: "data/toy/targets"
+
+train_data: "data/toy/train.jsonl"
+val_data:   "data/toy/val.jsonl"
+
+epochs:           2
+lr:               2.0e-5
+weight_decay:     0.01
+warmup_ratio:     0.05
+grad_clip:        1.0
+grad_accumulation: 1
+batch_size:       4
+max_length:       64
+lambda_mse:       1.0
+
+output_dir:       "checkpoints/test"
+log_interval:     10
+eval_interval:    1
+save_interval:    1
+num_workers:      0
+use_tensorboard:  false
+run_name:         "test_stage2"

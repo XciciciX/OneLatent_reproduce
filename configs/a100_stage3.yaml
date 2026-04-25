@@ -1,0 +1,35 @@
+# Stage 3: Focus Fine-tuning — single A100
+#
+# Paper (Section 4.1.3):
+#   15 epochs, batch=1/GPU × 8 GPUs → effective batch = 8
+#   lr = 2e-5, AdamW, no MSE loss (answer supervision only)
+#
+# Single-GPU equivalent:
+#   batch=8, grad_accumulation=1 → effective batch = 8  (matches paper)
+#   Single forward pass; full batch=8 fits comfortably on 40 GB A100.
+
+stage: 3
+model: "checkpoints/a100/stage2_epoch015"
+attn_implementation: "flash_attention_2"
+
+train_data: "data/metamath/train.jsonl"
+val_data:   "data/metamath/val.jsonl"
+
+# ── Optimisation (aligned with paper) ──────────────────────
+epochs:            15
+lr:                2.0e-5
+weight_decay:      0.0          # paper uses AdamW without explicit WD
+warmup_ratio:      0.03
+grad_clip:         1.0
+batch_size:        8            # per GPU; effective batch = 8 (same as paper)
+grad_accumulation: 1
+max_length:        128          # q + special tokens + answer ≈ 70 tokens
+
+# ── I/O ────────────────────────────────────────────────────
+output_dir:        "checkpoints/a100"
+log_interval:      100
+eval_interval:     1
+save_interval:     1
+num_workers:       4
+use_tensorboard:   true
+run_name:          "a100_stage3"
